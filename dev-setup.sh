@@ -7,7 +7,7 @@
 #   ./dev-setup.sh inject FILE.js [--once]          run a script in every page (stays attached)
 #   ./dev-setup.sh proxy on HOST:PORT [--global]    browser-only proxy (or whole phone)
 #   ./dev-setup.sh proxy off
-# Target app: K3V_PKG (default com.vivaldi.browser; the repack is com.k3nox.vivaldi).
+# Target app: K3V_PKG (default com.vivaldi.browser; the repack is com.k3nox.k3browser).
 # Add -y as the last argument to skip the confirmation.
 # Use the proxy and inject features only on your own device and on targets you may test.
 set -euo pipefail

@@ -1,9 +1,9 @@
-# STATE — k3vivaldi (2026-12-02, kenos-pc)
+# STATE — k3browser (2026-12-02, kenos-pc)
 
 ## Set up
-- Repo `~/k3vivaldi`, branch `feat/initial` (not merged to `main`). Plan: `PLAN.md`. APK facts: `FACTS.md`.
+- Repo `~/k3browser`, branch `feat/initial` (not merged to `main`). Plan: `PLAN.md`. APK facts: `FACTS.md`.
 - `setup.sh` — user-local tools in `tools/` (adb, build-tools r37, apktool 3.0.3, jadx 1.5.7, platform 37.2 `android.jar`) and the official APK `apk/Vivaldi.8.3.4192.96_arm64-v8a.apk`.
-- `repack.sh` — builds `out/k3vivaldi.apk`: package `com.k3nox.vivaldi`, label "K3 Vivaldi", debuggable, own signing key. `./repack.sh install` puts it on the phone (asks first).
+- `repack.sh` — builds `out/k3browser.apk`: package `com.k3nox.k3browser`, label "k3browser", debuggable, own signing key. `./repack.sh install` puts it on the phone (asks first).
 - `dev-setup.sh` + `inject.py` — flags file, DevTools forward, script injection over CDP, proxy. Target app via `K3V_PKG`.
 - Signing key: `keys/k3vivaldi.keystore`, password in `keys/ks.pass` (mode 600, gitignored). Not in Bitwarden: no Bitwarden CLI on this host.
 - Source tarball: `src/vivaldi-source_8.3.4191.tar.xz` (2.5 GB). Spike notes: `work/spike-c/spike-c.md`.

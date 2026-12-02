@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # repack.sh — build a personal, side-by-side Vivaldi APK from the official one.
 #   ./repack.sh            decode, patch, rebuild, align, sign, verify
-#   ./repack.sh install    install out/k3vivaldi.apk on the connected phone (asks first)
+#   ./repack.sh install    install out/k3browser.apk on the connected phone (asks first)
 # Personal use only. Do not redistribute the output.
 set -euo pipefail
 
@@ -10,8 +10,8 @@ cd "$ROOT"
 
 # ---- config (override in config.env) ----
 OLD_PKG="com.vivaldi.browser"
-NEW_PKG="com.k3nox.vivaldi"
-APP_LABEL="K3 Vivaldi"
+NEW_PKG="com.k3nox.k3browser"
+APP_LABEL="k3browser"
 PATCH_RENAME=1       # new package id, so it installs next to stock Vivaldi
 PATCH_DEBUGGABLE=1   # android:debuggable="true"
 PATCH_LABEL=1        # launcher name
@@ -24,7 +24,7 @@ SRC_DIR="work/repack"
 FW_DIR="work/apktool-fw"
 UNSIGNED="out/unsigned.apk"
 ALIGNED="out/aligned.apk"
-FINAL="out/k3vivaldi.apk"
+FINAL="out/k3browser.apk"
 KS="keys/k3vivaldi.keystore"
 KS_PASS_FILE="keys/ks.pass"
 STEP="start"
