@@ -1,0 +1,10 @@
+tools/
+apk/
+work/
+out/
+src/
+*.keystore
+*.jks
+*.apk
+.env
+__pycache__/
