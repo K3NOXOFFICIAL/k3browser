@@ -8,3 +8,5 @@ src/
 *.apk
 .env
 __pycache__/
+keys/
+config.env

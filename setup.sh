@@ -167,6 +167,56 @@ PY
   fi
 fi
 
+# ---- 3b. newest platform android.jar (apktool framework for new manifest attributes) ----
+CURRENT_STEP="platform-jar"
+if [ -f "$TOOLS/framework/android.jar" ]; then
+  skip "platform-jar"
+else
+  log "platform-jar"
+  xml="$TOOLS/dl/repository2-3.xml"
+  [ -f "$xml" ] || retry fetch "$GOOGLE_REPO/repository2-3.xml" "$xml"
+  # Newest stable platform zip (path "platforms;android-<number>") and its sha1.
+  pf_info="$(python3 -I - "$xml" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+best = None
+for pkg in root.iter():
+    if not pkg.tag.endswith("remotePackage"):
+        continue
+    m = re.fullmatch(r"platforms;android-(\d+)(?:\.(\d+))?", pkg.get("path", ""))
+    if not m:
+        continue
+    key = (int(m.group(1)), int(m.group(2) or 0))
+    url = sha1 = None
+    for e in pkg.iter():
+        if e.tag.endswith("url") and e.text and url is None:
+            url = e.text.strip()
+        if e.tag.endswith("checksum") and e.text and sha1 is None:
+            sha1 = e.text.strip()
+    if url and sha1 and re.fullmatch(r"[A-Za-z0-9._-]+\.zip", url):
+        if best is None or key > best[0]:
+            best = (key, url, sha1)
+if best:
+    print(best[1], best[2])
+PY
+)"
+  if [ -z "$pf_info" ]; then
+    echo "NEEDS KENO: platform-jar"
+  else
+    pf_zip_name="${pf_info%% *}"
+    pf_sha1="${pf_info##* }"
+    zip="$TOOLS/dl/$pf_zip_name"
+    retry fetch "$GOOGLE_REPO/$pf_zip_name" "$zip"
+    got_sha1="$(sha1sum "$zip" | cut -d' ' -f1)"
+    [ "$got_sha1" = "$pf_sha1" ] || { echo "   sha1 mismatch for $pf_zip_name" >&2; false; }
+    record_sum "$zip"
+    mkdir -p "$TOOLS/framework"
+    unzip -q -o -j "$zip" '*/android.jar' -d "$TOOLS/framework"
+    [ -f "$TOOLS/framework/android.jar" ]
+    log "platform: $pf_zip_name"
+  fi
+fi
+
 # gh_asset <owner/repo> <name-regex>: print "url sha256-or-empty" of the latest release asset.
 gh_asset() {
   fetch_text "https://api.github.com/repos/$1/releases/latest" | python3 -I -c '
