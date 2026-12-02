@@ -38,7 +38,7 @@ preflight() {
   . tools/env.sh
   command -v adb >/dev/null || fail "adb missing"
   adb get-state >/dev/null 2>&1 || fail "no phone on adb (USB debugging on, cable in, prompt allowed)"
-  adb shell pm list packages "$PKG" | grep -qx "package:${PKG}" || fail "$PKG is not installed on the phone"
+  adb shell pm list packages --user 0 "$PKG" 2>/dev/null | tr -d "\r" | grep -qx "package:${PKG}" || fail "$PKG is not installed on the phone"
   mkdir -p work
   touch "$STATE"
 }

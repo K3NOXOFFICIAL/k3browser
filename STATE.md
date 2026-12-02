@@ -14,9 +14,18 @@ Works (checked on the PC):
 - `./repack.sh` → `OK` in about 15 s; signature verifies, 16 KB alignment holds, `libchrome.so` stays uncompressed, badging shows the new package and `application-debuggable`.
 - `shellcheck` is clean on all three scripts; `inject.py` compiles.
 
-Not tested (no phone on adb yet):
-- Whether the repacked APK installs and starts (rename of 9 provider authorities and 5 permissions; 32 code sites touch package or signature info).
-- Every `dev-setup.sh` command against a real device, and the plan's gates G2–G7.
+Works on the phone (S25 Ultra, adb over Wi-Fi 192.168.178.156:5555, 2026-12-02):
+- `adb install` → Success; k3browser starts (first-run screen), no crash; stock `com.vivaldi.browser` is still installed.
+- `run-as com.k3nox.k3browser id` returns a uid (debuggable).
+- `flags set --user-agent=K3TEST` → DevTools `/json/version` reports `K3TEST`; logcat shows the flags line. Because the build is debuggable, no debug-app setting is needed.
+- `devtools` forwards `chrome_devtools_remote`; `inject --once` changed the page title.
+- `chrome://flags` and `vivaldi://flags` both load the Experiments page.
+
+Not tested:
+- The proxy command and traffic inspection with a user CA.
+- `dev-setup.sh` against stock Vivaldi (needs the debug-app path).
+- Sync, sign-in and push in k3browser.
+- adb is not reachable on the Tailscale IP, only on Wi-Fi.
 
 Findings:
 - The stock APK already trusts user CAs (`networkSecurityConfig`), so no `netsec` patch exists.
@@ -25,7 +34,7 @@ Findings:
 - Extensions: `enable_extensions = !is_android`. Extension support on Android exists only as `enable_desktop_android_extensions = is_desktop_android`, an experimental Chromium build mode, not a Vivaldi feature. It cannot be added to the Vivaldi APK.
 
 ## Open TODOs
-1. Keno: connect the S25 Ultra (USB debugging on). Then run `./repack.sh install`, start the app, and run the phone gates from `PLAN.md`.
+1. Keno: finish the first-run screens in k3browser on the phone (terms are yours to accept).
 2. Keno decides how to get extensions: a browser that already has them, or an experimental Chromium desktop-Android build (150–200 GB, hours, not Vivaldi).
 3. Theme: put icon and colour files in `patches/res/` (the overlay step copies them); none made yet.
 4. Optional: move the keystore password to Bitwarden as `k3vivaldi-signing-k3nox`.
