@@ -35,7 +35,21 @@ Use the proxy and injection features only on your own device and on targets you 
 - No auto-update: run `./setup.sh` (after removing the old APK) and `./repack.sh` for each new release.
 - Sync, Google sign-in and push can fail, because the package id and signature differ.
 
+## Requirements
+- Linux or macOS, `java`, `adb` (for the phone)
+- A phone with USB debugging on, for `repack.sh install` and `dev-setup.sh`
+- The signing keystore in `keys/` (gitignored - never committed)
+
+## Layout
+| Path | What |
+|---|---|
+| `setup.sh`, `repack.sh`, `dev-setup.sh` | the three workflows above |
+| `inject.py` | run a JS file in every page over the DevTools protocol |
+| `patches/` | smali patches applied during the repack |
+| `keys/` | signing material (gitignored) |
+| `tools/`, `work/`, `out/`, `apk/`, `src/` | toolchain and build output (gitignored) |
+
 ## More
-- `STATE.md` — current status and open TODOs.
-- `FACTS.md` — facts read from the APK.
-- `PLAN.md` — the original plan.
+- `STATE.md` - current status and open TODOs.
+- `FACTS.md` - facts read from the APK.
+- `PLAN.md` - the original plan.
